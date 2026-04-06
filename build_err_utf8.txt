@@ -1,0 +1,45 @@
+﻿[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------------< com.nevta:nevta >---------------------------
+[INFO] Building nevta 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ nevta ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 13 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ nevta ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 14 source files with javac [debug release 17] to target\classes
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /E:/topic/nevta/src/main/java/com/nevta/service/AuthService.java:[40,13] cannot find symbol
+  symbol:   method setVerified(boolean)
+  location: variable user of type com.nevta.entity.Login
+[ERROR] /E:/topic/nevta/src/main/java/com/nevta/service/AuthService.java:[57,21] cannot find symbol
+  symbol:   method setVerified(boolean)
+  location: variable user of type com.nevta.entity.Login
+[INFO] 2 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  6.703 s
+[INFO] Finished at: 2026-04-03T12:01:57+05:30
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile (default-compile) on project nevta: Compilation failure: Compilation failure: 
+[ERROR] /E:/topic/nevta/src/main/java/com/nevta/service/AuthService.java:[40,13] cannot find symbol
+[ERROR]   symbol:   method setVerified(boolean)
+[ERROR]   location: variable user of type com.nevta.entity.Login
+[ERROR] /E:/topic/nevta/src/main/java/com/nevta/service/AuthService.java:[57,21] cannot find symbol
+[ERROR]   symbol:   method setVerified(boolean)
+[ERROR]   location: variable user of type com.nevta.entity.Login
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

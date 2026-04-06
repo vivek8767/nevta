@@ -1,0 +1,405 @@
+:root {
+    --bg-dark: #0a0c10;
+    --card-bg: rgba(13, 17, 23, 0.8);
+    --card-border: rgba(212, 175, 55, 0.2);
+    --accent-color: #d4af37; 
+    --gold-primary: #d4af37;
+    --gold-glow: rgba(212, 175, 55, 0.2);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --success-color: #4ade80;
+    --danger-color: #ef4444;
+    --primary-gradient: linear-gradient(135deg, #1e293b, #0f172a);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --panel-bg: rgba(10, 12, 16, 0.95);
+    --input-bg: #1e293b;
+    --input-border: rgba(212, 175, 55, 0.2);
+    --input-focus: #d4af37;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    transition: background-color 0.4s, border-color 0.4s, transform 0.2s;
+    font-family: 'Outfit', sans-serif !important;
+}
+
+body {
+    background: var(--bg-light);
+    color: var(--text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-attachment: fixed;
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 0% 0%, rgba(192, 57, 43, 0.04) 0%, transparent 40%),
+        radial-gradient(circle at 100% 100%, rgba(39, 174, 96, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.06) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* ===========================
+   Navigation Bar
+   =========================== */
+.navbar {
+    background: var(--panel-bg) !important;
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border-bottom: 2px solid var(--gold-primary);
+    padding: 0.8rem 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1050;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+/* ===========================
+   Obsidian Dashboard Layout
+   =========================== */
+.dashboard-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 260px;
+    background: var(--panel-bg);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    border-right: 1px solid var(--glass-border);
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    padding: 7.5rem 1.25rem 2rem;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0.5rem;
+    z-index: 1040;
+}
+
+.sidebar-link {
+    display: flex !important;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    color: var(--text-muted);
+    text-decoration: none !important;
+    border-radius: 14px;
+    font-weight: 500;
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+    white-space: nowrap;
+}
+
+.sidebar-link i {
+    font-size: 1.15rem;
+}
+
+.sidebar-link:hover {
+    background: rgba(192, 57, 43, 0.05);
+    color: var(--accent-color);
+    transform: translateX(5px);
+}
+
+.sidebar-link.active {
+    background: linear-gradient(135deg, var(--gold-primary), #f1c40f);
+    color: #000 !important;
+    box-shadow: 0 8px 16px -4px var(--gold-glow);
+}
+
+.main-panel {
+    flex: 1;
+    margin-left: 260px;
+    padding: 8.5rem 3.5rem 4rem;
+    background: transparent;
+    width: calc(100% - 260px);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: 0.5px;
+    background: linear-gradient(135deg, #c0392b, #8e44ad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: flex;
+    align-items: center;
+}
+
+.navbar-brand i {
+    -webkit-text-fill-color: #c0392b;
+    margin-right: 10px;
+    font-size: 1.6rem;
+}
+
+/* ===========================
+   Card Styling
+   =========================== */
+.card {
+    background: var(--card-bg) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--card-border) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 10px 40px rgba(192, 57, 43, 0.05) !important;
+}
+
+.card-header {
+    background: transparent !important;
+    border-bottom: 2px solid rgba(212, 175, 55, 0.15) !important;
+}
+
+/* Dynamic Hover on Card */
+#formCard {
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+}
+#formCard:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 30px 60px -12px rgba(192, 57, 43, 0.12) !important;
+}
+
+/* ===========================
+   Form Elements & Hover FX
+   =========================== */
+.form-label {
+    color: var(--text-main);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 8px;
+}
+
+.form-control, .form-select {
+    background: var(--input-bg) !important;
+    border: 2px solid var(--input-border) !important;
+    color: var(--text-main) !important;
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 0.95rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.form-control::placeholder, .form-select::placeholder {
+    color: #94a3b8 !important;
+}
+
+/* Input Hover & Focus */
+.form-control:hover, .form-select:hover {
+    border-color: var(--gold-primary) !important;
+    background: #fff !important;
+}
+
+.form-control:focus, .form-select:focus {
+    background: #fff !important;
+    border-color: var(--accent-color) !important;
+    box-shadow: 0 0 0 4px rgba(192, 57, 43, 0.1) !important;
+    transform: translateY(-2px);
+}
+
+/* ===========================
+   Input Group Enhancements
+   =========================== */
+.input-group {
+    background: #fff;
+    border-radius: 14px;
+    transition: all 0.3s ease;
+    border: 2px solid var(--input-border);
+}
+
+.input-group:hover {
+    border-color: var(--gold-primary);
+}
+
+.input-group:focus-within {
+    border-color: var(--accent-color) !important;
+    box-shadow: 0 8px 30px rgba(192, 57, 43, 0.08) !important;
+    transform: translateY(-2px);
+}
+
+.input-group-text {
+    background: transparent !important;
+    border: none !important;
+    color: var(--accent-color);
+    padding-left: 1.25rem;
+    padding-right: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.input-group .form-control, 
+.input-group .form-select {
+    border: none !important;
+    background: transparent !important;
+}
+
+/* Radio Buttons Customization */
+.form-check-label {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text-main);
+}
+.form-check-input:checked {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+/* ===========================
+   Buttons with Micro-interactions
+   =========================== */
+.btn {
+    border-radius: 12px;
+    font-weight: 700;
+    padding: 12px 28px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.btn-info {
+    background: var(--primary-gradient) !important;
+    color: white !important;
+    box-shadow: 0 8px 25px rgba(192, 57, 43, 0.3) !important;
+}
+
+.btn-info:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 12px 35px rgba(192, 57, 43, 0.4) !important;
+    filter: brightness(1.1);
+}
+
+/* ===========================
+   Obsidian Stat Cards
+   =========================== */
+.stat-card-modern {
+    background: linear-gradient(145deg, #1e293b, #0f172a) !important;
+    border: 1px solid var(--card-border) !important;
+    border-radius: 28px;
+    padding: 1.75rem 2rem;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 1.75rem;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4) !important;
+}
+
+.stat-card-modern:hover {
+    transform: translateY(-10px);
+    border-color: var(--accent-color) !important;
+    box-shadow: 0 25px 50px rgba(192, 57, 43, 0.1) !important;
+}
+
+.stat-icon {
+    width: 65px;
+    height: 65px;
+    min-width: 65px;
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.85rem;
+    background: rgba(192, 57, 43, 0.05);
+    color: var(--accent-color);
+    transition: all 0.5s ease;
+}
+
+.stat-card-modern:hover .stat-icon {
+    background: var(--accent-color);
+    color: #fff;
+    transform: rotate(8deg);
+}
+
+.stat-info .label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 1.5px;
+}
+
+.stat-info .value {
+    font-size: 2.15rem;
+    font-weight: 800;
+    color: var(--accent-color);
+}
+
+/* ===========================
+   Obsidian Pro Table
+   =========================== */
+.table-modern {
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.table-modern thead th {
+    color: var(--text-main);
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    padding: 18px 24px;
+    border-bottom: 2px solid var(--gold-primary);
+}
+
+.table-modern tbody tr {
+    background: rgba(30, 41, 59, 0.4);
+    border-radius: 20px;
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+.table-modern tbody tr:hover {
+    background: rgba(30, 41, 59, 0.7);
+    transform: translateX(8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
+
+.table-modern td {
+    padding: 22px 24px;
+    color: #f8fafc;
+    font-weight: 500;
+}
+
+/* ===========================
+   Premium Pagination
+   =========================== */
+.page-link {
+    background: #fff !important;
+    border: 2px solid var(--input-border) !important;
+    color: var(--text-main) !important;
+    border-radius: 12px !important;
+    padding: 10px 20px;
+}
+
+.page-item.active .page-link {
+    background: var(--accent-color) !important;
+    color: white !important;
+    border-color: var(--accent-color) !important;
+}
+
+/* ===========================
+   Responsive Tweaks
+   =========================== */
+@media (max-width: 768px) {
+    .main-panel {
+        padding: 6.5rem 1rem 3rem;
+    }
+    
+    .stat-card-modern {
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center !important;
+    }
+}
+
