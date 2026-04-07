@@ -24,6 +24,13 @@ public class AuthController {
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody LoginRequest request, HttpSession session) {
         try {
+            // Check if Admin
+            if (authService.isAdmin(request.getEmail(), request.getMobileNumber())) {
+                session.setAttribute("isAdmin", true);
+                session.setAttribute("loggedInEmail", request.getEmail());
+                return ResponseEntity.ok(Map.of("message", "Admin access granted", "redirect", "/admin/create-user"));
+            }
+
             String loggedInName = authService.login(request.getEmail(), request.getMobileNumber());
             if (loggedInName != null) {
                 // Register session for single-user login enforcement

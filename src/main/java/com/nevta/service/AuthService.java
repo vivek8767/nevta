@@ -20,6 +20,7 @@ import java.util.Random;
 public class AuthService {
 
     private final LoginRepository loginRepository;
+    private final AdminRepository adminRepository;
     private final JavaMailSender mailSender;
     private final RestTemplate restTemplate;
 
@@ -32,10 +33,18 @@ public class AuthService {
     @Value("${msg91.api.url}")
     private String msg91ApiUrl;
 
-    public AuthService(LoginRepository loginRepository, JavaMailSender mailSender, RestTemplate restTemplate) {
+    public AuthService(LoginRepository loginRepository, AdminRepository adminRepository, JavaMailSender mailSender, RestTemplate restTemplate) {
         this.loginRepository = loginRepository;
+        this.adminRepository = adminRepository;
         this.mailSender = mailSender;
         this.restTemplate = restTemplate;
+    }
+
+    /**
+     * Check if the credentials correspond to an Admin
+     */
+    public boolean isAdmin(String email, String mobileNumber) {
+        return adminRepository.findByEmailAndMobileNumber(email, mobileNumber).isPresent();
     }
 
     /**
