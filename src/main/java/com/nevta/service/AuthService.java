@@ -1,6 +1,7 @@
 package com.nevta.service;
 
 import com.nevta.entity.Login;
+import com.nevta.repository.AdminRepository;
 import com.nevta.repository.LoginRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
