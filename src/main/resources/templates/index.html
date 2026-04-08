@@ -11,7 +11,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
         rel="stylesheet">
-    <link href="/static/css/style.css?v=13" rel="stylesheet">
+    <link href="/static/css/style.css?v=15" rel="stylesheet">
     <style>
         :root {
             --gold-primary: #d4af37;
@@ -24,34 +24,13 @@
             font-family: 'Outfit', sans-serif;
             color: #fff;
             min-height: 100vh;
-            background: linear-gradient(-45deg, #4a0404, #1a1a2e, #0d2e2d, #5a4b10, #3e0b4a);
-            background-size: 400% 400%;
-            animation: festiveGradient 18s ease infinite;
             position: relative;
             overflow-x: hidden;
             padding: 1rem 1rem 3rem 1rem;
+            background: transparent !important;
         }
 
-        @keyframes festiveGradient {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url('https://www.transparenttextures.com/patterns/pinstriped-suit.png'), 
-                        radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.15) 0%, transparent 40%),
-                        radial-gradient(circle at 80% 70%, rgba(192, 57, 43, 0.15) 0%, transparent 40%);
-            opacity: 0.6;
-            pointer-events: none;
-            z-index: -1;
-        }
+        /* The background mixed color mesh is handled by style.css globally */
 
         .btn-nav-dashboard {
             border: 1px solid var(--gold-primary) !important;
