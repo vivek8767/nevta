@@ -45,14 +45,14 @@ public class AuthService {
      * Check if the credentials correspond to an Admin
      */
     public boolean isAdmin(String email, String mobileNumber) {
-        return adminRepository.findByEmailAndMobileNumber(email, mobileNumber).isPresent();
+        return adminRepository.findByEmailIgnoreCaseAndMobileNumber(email, mobileNumber).isPresent();
     }
 
     /**
      * Login with Email and Mobile Number (No OTP)
      */
     public String login(String email, String mobileNumber) {
-        Optional<Login> existing = loginRepository.findByEmailAndMobileNumber(email, mobileNumber);
+        Optional<Login> existing = loginRepository.findByEmailIgnoreCaseAndMobileNumber(email, mobileNumber);
         
         if (existing.isPresent()) {
             Login user = existing.get();
@@ -72,7 +72,7 @@ public class AuthService {
      * Generate and send OTP to Email and Mobile
      */
     public void requestOtp(String name, String email, String mobileNumber) {
-        Optional<Login> existing = loginRepository.findByEmailAndMobileNumber(email, mobileNumber);
+        Optional<Login> existing = loginRepository.findByEmailIgnoreCaseAndMobileNumber(email, mobileNumber);
         
         if (existing.isEmpty()) {
             throw new RuntimeException("No account found with matching Email and Mobile Number.");
@@ -95,7 +95,7 @@ public class AuthService {
      * Verify OTP
      */
     public String verifyOtp(String email, String otp) {
-        Optional<Login> userOpt = loginRepository.findByEmail(email);
+        Optional<Login> userOpt = loginRepository.findByEmailIgnoreCase(email);
         if (userOpt.isPresent()) {
             Login user = userOpt.get();
             if (user.getOtp() != null && user.getOtp().equals(otp) && 

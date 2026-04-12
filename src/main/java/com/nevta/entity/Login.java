@@ -48,6 +48,9 @@ public class Login {
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
+    @Column(name = "qr_code")
+    private String qrCode;
+
     @PrePersist
     protected void onCreate() {
         createdAt = LocalDateTime.now();

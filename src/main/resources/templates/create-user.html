@@ -66,10 +66,10 @@
             margin-bottom: 1rem;
         }
         .form-control:focus {
-            background: rgba(0, 0, 0, 0.6);
-            border-color: var(--gold-primary);
-            box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
-            color: white;
+            background: rgba(0, 0, 0, 0.6) !important;
+            border-color: var(--gold-primary) !important;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.2) !important;
+            color: white !important;
         }
         .btn-create {
             background: linear-gradient(135deg, #d4af37 0%, #b58500 100%);
@@ -110,6 +110,14 @@
             <input type="email" id="email" class="form-control" placeholder="Email Address" required>
             <input type="tel" id="mobile" class="form-control" placeholder="Mobile Number" pattern="[0-9]{10}" required>
             
+            <div class="text-start mt-3 mb-1">
+                <label class="form-label" style="color: rgba(212, 175, 55, 0.8); font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase;">Upload QR Code <small class="text-white-50 text-lowercase">(optional)</small></label>
+                <input type="file" id="qrCode" class="form-control" accept="image/jpeg, image/png">
+            </div>
+            <div id="qrPreviewContainer" class="mt-2 mb-3 d-none text-center">
+                <img id="qrPreview" src="" alt="QR Preview" style="max-height: 150px; border-radius: 8px; border: 2px solid var(--gold-primary); padding: 4px; background: white;">
+            </div>
+            
             <button type="submit" class="btn-create" id="submitBtn">
                 <span id="btnText">Create User</span>
                 <span class="spinner-border spinner-border-sm d-none" id="loader"></span>
@@ -130,6 +138,27 @@
         const loader = document.getElementById('loader');
         const btnText = document.getElementById('btnText');
 
+        const qrCodeInput = document.getElementById('qrCode');
+        const qrPreviewContainer = document.getElementById('qrPreviewContainer');
+        const qrPreview = document.getElementById('qrPreview');
+
+        if(qrCodeInput) {
+            qrCodeInput.addEventListener('change', function() {
+                const file = this.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        qrPreview.src = e.target.result;
+                        qrPreviewContainer.classList.remove('d-none');
+                    }
+                    reader.readAsDataURL(file);
+                } else {
+                    qrPreviewContainer.classList.add('d-none');
+                    qrPreview.src = '';
+                }
+            });
+        }
+
         form.onsubmit = async (e) => {
             e.preventDefault();
             submitBtn.disabled = true;
@@ -137,17 +166,20 @@
             loader.classList.remove('d-none');
             alertBox.style.display = 'none';
 
-            const payload = {
-                name: document.getElementById('name').value,
-                email: document.getElementById('email').value,
-                mobileNumber: document.getElementById('mobile').value
-            };
+            const formData = new FormData();
+            formData.append('name', document.getElementById('name').value);
+            formData.append('email', document.getElementById('email').value);
+            formData.append('mobileNumber', document.getElementById('mobile').value);
+            
+            const qrFile = document.getElementById('qrCode').files[0];
+            if (qrFile) {
+                formData.append('qrCode', qrFile);
+            }
 
             try {
                 const response = await fetch('/admin/api/create-user', {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
+                    body: formData
                 });
                 const result = await response.json();
 

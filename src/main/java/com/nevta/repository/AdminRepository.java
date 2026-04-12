@@ -7,5 +7,5 @@ import java.util.Optional;
 
 @Repository
 public interface AdminRepository extends JpaRepository<Admin, Long> {
-    Optional<Admin> findByEmailAndMobileNumber(String email, String mobileNumber);
+    Optional<Admin> findByEmailIgnoreCaseAndMobileNumber(String email, String mobileNumber);
 }

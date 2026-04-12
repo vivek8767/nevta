@@ -41,10 +41,10 @@
 			<artifactId>spring-boot-starter-data-jpa</artifactId>
 		</dependency>
 
-		<!-- ✅ MySQL Driver (UPDATED) -->
+		<!-- ✅ PostgreSQL Driver (UPDATED) -->
 		<dependency>
-			<groupId>com.mysql</groupId>
-			<artifactId>mysql-connector-j</artifactId>
+			<groupId>org.postgresql</groupId>
+			<artifactId>postgresql</artifactId>
 		</dependency>
 
 		<!-- ✅ OpenPDF (PDF Export) -->

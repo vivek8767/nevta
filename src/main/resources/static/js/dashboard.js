@@ -204,32 +204,34 @@ function displayTable() {
                 </span>
             </td>
             <td class="col-status">
-                ${hasImg ?
-                `<button class="btn btn-link btn-sm text-primary p-0 fw-bold text-decoration-none d-flex align-items-center justify-content-center" title="View Receipt" onclick="viewReceipt(${form.id})" style="width: 24px; height: 24px; color: #818cf8 !important;">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                ${method === 'CASH' ?
+                '<span class="badge bg-success-subtle text-success fw-bold px-2 py-1" style="font-size: 0.65rem; letter-spacing: 0.5px; border-radius: 4px;">CASH PAID</span>' :
+                (hasImg ?
+                `<button class="btn btn-link btn-sm p-0 fw-bold text-decoration-none d-flex align-items-center justify-content-center" title="View Receipt" onclick="viewReceipt(${form.id})" style="width: 24px; height: 24px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
                     </button>` :
-                '<span class="text-white-50 small fw-bold" style="font-size: 0.75rem; letter-spacing: 0.5px; opacity: 0.4;">PAIDCASH</span>'}
+                '<span class="small fw-bold" style="color: #94a3b8; font-size: 0.70rem; letter-spacing: 0.5px;">NO RECEIPT</span>')}
             </td>
             <td class="col-reason" style="${viewMode === 'ACTIVE' ? 'display: none;' : ''}">
                 ${form.activeStatus === 'N' ? `<div class="text-danger small fw-bold" style="font-size: 0.8rem; line-height: 1.4;">${form.deleteReason || 'No reason'}</div>` : '<span class="text-muted opacity-25">-</span>'}
             </td>
-            <td class="text-end pe-4 col-mgmt">
-                <div class="d-flex justify-content-end gap-2">
-                    <button class="btn btn-sm d-flex align-items-center justify-content-center" 
-                            style="width: 32px; height: 32px; border-radius: 8px; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); color: #d4af37;" 
+            <td class="text-end pe-3 col-mgmt" style="overflow: visible !important; min-width: 90px;">
+                <div class="d-flex justify-content-end align-items-center gap-2 flex-nowrap">
+                    <button class="btn btn-sm p-0 d-flex align-items-center justify-content-center" 
+                            style="width: 32px; height: 32px; border-radius: 8px; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3);" 
                             onclick="viewForm(${form.id})" title="Inspect">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
                     </button>
                     ${viewMode === 'ACTIVE' ?
-                `<button class="btn btn-sm d-flex align-items-center justify-content-center" 
-                         style="width: 32px; height: 32px; border-radius: 8px; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); color: #ef4444;" 
+                `<button class="btn btn-sm p-0 d-flex align-items-center justify-content-center" 
+                         style="width: 32px; height: 32px; border-radius: 8px; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3);" 
                          onclick="showDeleteModal(${form.id})" title="Delete">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
                         </button>` :
-                `<button class="btn btn-sm d-flex align-items-center justify-content-center" 
-                         style="width: 32px; height: 32px; border-radius: 8px; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); color: #10b981;" 
+                `<button class="btn btn-sm p-0 d-flex align-items-center justify-content-center" 
+                         style="width: 32px; height: 32px; border-radius: 8px; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3);" 
                          onclick="restoreForm(${form.id})" title="Restore">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M3 21v-5h5"/></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M3 21v-5h5"/></svg>
                         </button>`}
                 </div>
             </td>

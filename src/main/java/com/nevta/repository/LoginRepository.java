@@ -10,9 +10,9 @@ import java.util.Optional;
  */
 @Repository
 public interface LoginRepository extends JpaRepository<Login, Long> {
-    Optional<Login> findByEmail(String email);
+    Optional<Login> findByEmailIgnoreCase(String email);
     Optional<Login> findByMobileNumber(String mobileNumber);
     Optional<Login> findByName(String name);
-    Optional<Login> findByEmailAndMobileNumber(String email, String mobileNumber);
-    Optional<Login> findByEmailOrMobileNumber(String email, String mobileNumber);
+    Optional<Login> findByEmailIgnoreCaseAndMobileNumber(String email, String mobileNumber);
+    Optional<Login> findByEmailIgnoreCaseOrMobileNumber(String email, String mobileNumber);
 }

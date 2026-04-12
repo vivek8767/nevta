@@ -55,8 +55,7 @@ public class PaymentForm {
     @Enumerated(EnumType.STRING)
     private ActiveStatus activeStatus = ActiveStatus.Y;
 
-    @Lob
-    @Column(name = "receipt_image", columnDefinition = "LONGTEXT")
+    @Column(name = "receipt_image", columnDefinition = "TEXT")
     private String receiptImage;
 
     @Column(name = "kiski_sadi", length = 100)

@@ -287,7 +287,36 @@
             }
 
             .auth-form-wrapper {
-                padding: 2rem 1rem;
+                padding: 1.25rem 1rem;
+            }
+
+            .form-control {
+                padding: 0.7rem 0.8rem !important;
+                font-size: 0.95rem !important;
+            }
+
+            .input-group-text {
+                padding-left: 0.8rem !important;
+            }
+
+            .input-group-text svg {
+                width: 16px !important;
+                height: 16px !important;
+            }
+
+            .form-label {
+                font-size: 0.7rem;
+                margin-bottom: 0.25rem;
+            }
+
+            .row.g-4 {
+                --bs-gutter-y: 0.75rem;
+            }
+            
+            .btn-submit {
+                padding: 0.9rem !important;
+                font-size: 1rem !important;
+                margin-top: 0.5rem;
             }
 
             .navbar {
@@ -547,9 +576,16 @@
                         <!-- QR Section -->
                         <div id="qrCodeSection" class="col-12 d-none mt-4 p-4 text-center rounded-4"
                             style="background: rgba(10, 10, 12, 0.8); border: 1px solid rgba(212, 175, 55, 0.3);">
-                            <div id="qrcode" class="mb-3 d-inline-block bg-white p-2 rounded-3 shadow-sm">
-                                <img src="/static/images/my-qr.png" alt="QR" id="staticQrImage"
-                                    style="max-width: 200px;">
+                            
+                            <div th:if="${qrCodeUrl != null}" class="mb-3 d-inline-block bg-white p-2 rounded-3 shadow-sm">
+                                <img th:src="${qrCodeUrl}" alt="QR" id="staticQrImage" style="max-width: 200px;">
+                            </div>
+                            
+                            <div th:unless="${qrCodeUrl != null}" class="mb-3 p-4 rounded-3" style="border: 1px dashed rgba(212, 175, 55, 0.5);">
+                                <p class="text-white-50 mb-0">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="me-2 mb-1"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg>
+                                    QR Code not available
+                                </p>
                             </div>
                             <p class="mb-1 text-muted fw-bold">Amount Due: <span
                                     style="color: var(--gold-primary); font-size: 1.5rem;" class="fw-black ms-2">₹<span
